@@ -1,0 +1,18 @@
+{
+  "name": "@rts/engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest:steam-reviews": "tsx src/jobs/steam-reviews.ts",
+    "ingest:steam-metadata": "tsx src/jobs/steam-metadata.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

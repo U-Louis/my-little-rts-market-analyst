@@ -1,0 +1,38 @@
+name: Ingest Steam reviews
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ingest Steam reviews
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run ingest:steam-reviews
+
+      - name: Upload raw snapshot artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: steam-reviews-raw-${{ github.run_id }}
+          path: raw/steam-reviews/
+          if-no-files-found: ignore
+          retention-days: 90
