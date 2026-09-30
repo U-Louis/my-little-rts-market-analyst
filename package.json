@@ -5,8 +5,10 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "npm run dev -w @rts/web",
     "ingest:steam-reviews": "npm run ingest:steam-reviews -w @rts/engine",
     "ingest:steam-metadata": "npm run ingest:steam-metadata -w @rts/engine",
-    "ingest:dry-run": "DRY_RUN=1 npm run ingest:steam-reviews && DRY_RUN=1 npm run ingest:steam-metadata"
+    "ingest:dry-run": "DRY_RUN=1 npm run ingest:steam-reviews && DRY_RUN=1 npm run ingest:steam-metadata",
+    "typecheck": "npm run typecheck -w @rts/engine && npm run typecheck -w @rts/web"
   }
 }
