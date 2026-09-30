@@ -1,0 +1,1 @@
+NEVER open or read .env file. Use .env.example if you need to see the keys.
